@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chat de negociación · Caso Éxito Cartagena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#0F2530;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;
+  --ground:#0F2530; --main:#1F7A7A; --second:#EAF1F4; --accent:#F2B544; color:var(--second); font-family:'Montserrat',system-ui,sans-serif; font-weight:800;
+  --panel:color-mix(in srgb, var(--ground) 86%, var(--main)); --head:color-mix(in srgb, var(--ground) 62%, var(--main)); --in:color-mix(in srgb, var(--ground) 80%, var(--second)); --out:color-mix(in srgb, var(--main) 84%, var(--ground)); --soft:color-mix(in srgb, var(--second) 66%, var(--ground)) }
+.scene{position:absolute;inset:0}
+.ground { position:absolute; inset:0; background:var(--ground) }
+.words { position:absolute; margin:0; display:flex; flex-direction:column; gap:28px } .words > * { margin:0 }
+.line { font-size:84px; line-height:1.1; font-weight:800 } .sub { font-size:40px; line-height:1.3; font-weight:800; color:var(--soft) }
+.chat-bg { position:absolute; inset:0; background:radial-gradient(900px 760px at 15% 12%, color-mix(in srgb, var(--main) 34%, transparent), transparent), radial-gradient(900px 820px at 92% 96%, color-mix(in srgb, var(--accent) 14%, transparent), transparent), var(--ground) }
+.chat-dots { position:absolute; inset:0; background-image:radial-gradient(color-mix(in srgb, var(--second) 9%, transparent) 2px, transparent 2.6px); background-size:54px 54px }
+.chat-title { position:absolute; left:40px; top:1316px; width:900px; margin:0; font-size:42px; line-height:1.2; font-weight:800 }
+.chat-win { position:absolute; left:40px; top:260px; width:900px; height:1020px; border-radius:44px; background:var(--panel); box-shadow:0 40px 90px rgba(0,0,0,.45); overflow:hidden }
+.chat-head { position:absolute; left:0; top:0; width:100%; height:130px; z-index:3; background:var(--head); display:flex; align-items:center; gap:22px; padding:0 30px; box-sizing:border-box }
+.chat-avs { display:flex; align-items:center; flex:none }
+.chat-avc { width:76px; height:76px; border-radius:50%; overflow:hidden; border:4px solid var(--head); box-sizing:border-box; flex:none } .chat-avc + .chat-avc { margin-left:-22px }
+.chat-who { display:flex; flex-direction:column; gap:4px } .chat-name { font-size:38px; font-weight:800; line-height:1.1 } .chat-status { font-size:28px; line-height:1.1; font-weight:800; color:var(--soft) }
+.chat-tag { position:absolute; left:0; top:130px; width:100%; height:56px; z-index:3; background:color-mix(in srgb, var(--accent) 20%, var(--panel)); display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:800; color:var(--accent) }
+.chat-area { position:absolute; left:0; top:186px; width:100%; height:684px }
+.chat-list { position:absolute; left:0; top:0; width:100%; box-sizing:border-box; padding:24px 24px 0; display:flex; flex-direction:column; gap:22px }
+.chat-chip { align-self:center; font-size:28px; font-weight:800; padding:8px 28px; border-radius:22px; background:var(--in); color:var(--soft) }
+.chat-row { display:flex; gap:14px; align-items:flex-start; max-width:790px } .chat-row.n { align-self:flex-start; transform-origin:left top } .chat-row.s { align-self:flex-end; flex-direction:row-reverse; transform-origin:right top }
+.chat-pic { width:72px; height:72px; border-radius:50%; overflow:hidden; flex:none; margin-top:2px; background:var(--in) }
+.chat-col { display:flex; flex-direction:column; gap:6px; max-width:640px } .chat-row.n .chat-col { align-items:flex-start } .chat-row.s .chat-col { align-items:flex-end }
+.chat-from { font-size:28px; font-weight:800; line-height:1.1 } .chat-row.n .chat-from { color:var(--accent) } .chat-row.s .chat-from { color:color-mix(in srgb, var(--second) 72%, var(--main)) }
+.chat-bub { padding:20px 28px 22px; border-radius:30px; font-size:34px; line-height:1.28; font-weight:800 } .chat-row.n .chat-bub { background:var(--in); border-top-left-radius:8px } .chat-row.s .chat-bub { background:var(--out); border-top-right-radius:8px }
+.chat-tk { display:block }
+.chat-typing { position:absolute; left:24px; bottom:24px; display:flex; gap:12px; align-items:center; padding:26px 32px; border-radius:30px; border-top-left-radius:8px; background:var(--in) } .chat-typing i { display:block; width:16px; height:16px; border-radius:50%; background:var(--soft) }
+.chat-bar { position:absolute; left:0; bottom:0; width:100%; height:150px; z-index:3; background:var(--head) }
+.chat-field { position:absolute; left:24px; top:30px; width:690px; height:90px; border-radius:45px; background:var(--in); display:flex; align-items:center; padding:0 34px; box-sizing:border-box; font-size:30px; font-weight:800 }
+.chat-send { position:absolute; right:24px; top:30px; width:90px; height:90px; border-radius:50%; background:var(--accent) }
+.close-ico { position:absolute; left:90px; top:380px; width:240px; height:170px }
+#ui{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px;z-index:5;font-family:system-ui,sans-serif}
+#ui button{border:0;border-radius:999px;padding:10px 18px;font:600 14px system-ui,sans-serif;background:rgba(234,241,244,.16);color:#EAF1F4;cursor:pointer;backdrop-filter:blur(6px)}
+#ui button:hover{background:rgba(234,241,244,.28)}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage"></div></div>
+<div id="ui"><button id="bPlay">Pausa</button><button id="bRestart">Reiniciar</button></div>
+<script>
+(function(){
+var clamp01=function(x){return Math.max(0,Math.min(1,x))};
+var seg=function(t,a,b){return clamp01((t-a)/(b-a))};
+var lerp=function(a,b,p){return a+(b-a)*p};
+var eo=function(p){return 1-Math.pow(1-p,3)};
+var eio=function(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2};
+var eob=function(p,s){s=s||1.70158;var c=p-1;return 1+(s+1)*c*c*c+s*c*c};
+var esc=function(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+var AV_S_SRC='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAgMAAAAqbBEUAAAADFBMVEVWVlZUVFQVFRUAAAB3OiWHAAAA9klEQVR42nWRO04DMRRFjx1nmiDkSIiGgi0kEgUdnoY6O8kCaFgEC6CizRIyWyBVyhQpoAMhpAgNuRRjezwIXL3zPtf32VAcA2BuaHLGuzEAFmD+dNf3XujF57m1jrkwlXSfoJL0nATqlLWAA3yWBt5KyG3t77ZRyAakQ6wYl9xbUAsoxJlZoWaIitnbPklPGnhM8AHdG8RL1WZohpWhN0p4BxgBp9fB4LfdS1WSXk23w2IpSQ8OYFytJemrDmDCUpKk/Rm48y7WsYbpKoJ2gdsU6wCXGb699cWP2kUPVzb0PsPQdVE5Meph8+dyAL4ElTOf/864H1xIavxf2EJDAAAAAElFTkSuQmCC';
+var msgs=[
+ {w:'n',t:'¿Qué puedo hacer por ustedes? ¿Tienen mujeres embarazadas?'},
+ {w:'s',t:'Oren por nosotros.'},
+ {w:'n',t:'El menor de edad, ¿lo pueden entregar también?'},
+ {w:'s',t:'Lo puse junto con su madre. Ok, sí, señor, ellos van a salir.'},
+ {w:'n',t:'Los niños siempre deben estar fuera de esto. Cuando se terminen de comer el pollo gratis.'},
+ {w:'s',t:'Ojo que hay alguien en el techo, escucho pasos, ¡no queremos interferencias!'},
+ {w:'n',t:'Ok, sí, señor, ya pregunto.'},
+ {w:'s',t:'¿O no valoran la vida de las personas que están acá adentro? ¿Qué quieren? ¿Que esto se salga de control? ¡Ojo!, ¡ojo con lo que hacen!'}
+];
+var S=[0.5,2.89,4.3,6.38,9.11,12.59,15.62,17.17];
+var A=[1.66,3.49,5.22,7.6,10.87,14.11,16.22,19.89];
+var avN='<svg viewBox="0 0 72 72" width="100%" height="100%" style="display:block"><rect width="72" height="72" style="fill:color-mix(in srgb, var(--main) 70%, var(--ground))"/><circle cx="36" cy="29" r="12" style="fill:var(--second)"/><path d="M10 72 Q12 47 36 47 Q60 47 62 72 Z" style="fill:var(--second)"/><path d="M23 30 Q23 13 36 13 Q49 13 49 30" style="fill:none;stroke:var(--accent);stroke-width:4"/><rect x="18" y="27" width="7" height="12" rx="3" style="fill:var(--accent)"/><rect x="47" y="27" width="7" height="12" rx="3" style="fill:var(--accent)"/></svg>';
+var avS='<img alt="" src="'+AV_S_SRC+'" style="display:block;width:100%;height:100%;object-fit:cover"/>';
+var TICK='<svg class="chat-tk" viewBox="0 0 44 24" width="44" height="24"><path d="M3 13 L10 20 L22 4 M17 18 L21 20 L38 4" style="fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/></svg>';
+
+var stage=document.getElementById('stage');
+function fit(){var k=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform='scale('+k+') translate(-50%,-50%)'}
+addEventListener('resize',fit);fit();
+
+/* ---- Escena 1: chat ---- */
+var chat=document.createElement('div');chat.className='scene';
+var rows=msgs.map(function(m,i){return '<div class="chat-row '+m.w+' chat-m'+i+'"><div class="chat-pic">'+(m.w==='n'?avN:avS)+'</div><div class="chat-col"><div class="chat-from">'+(m.w==='n'?'Negociador':'Secuestradores')+'</div><div class="chat-bub">'+esc(m.t)+'</div>'+(m.w==='s'?TICK:'')+'</div></div>'}).join('');
+chat.innerHTML='<div class="ground"><div class="chat-bg"></div><div class="chat-dots"></div>'+
+ '<h1 class="chat-title">Chat de los secuestradores con los negociadores en el caso del Éxito Cartagena</h1>'+
+ '<div class="chat-win">'+
+ '<div class="chat-head"><div class="chat-avs"><div class="chat-avc">'+avN+'</div><div class="chat-avc">'+avS+'</div></div><div class="chat-who"><div class="chat-name">Negociación</div><div class="chat-status">en línea</div></div></div>'+
+ '<div class="chat-tag">Reconstrucción gráfica del chat</div>'+
+ '<div class="chat-area"><div class="chat-list"><div class="chat-chip">Hoy</div>'+rows+'</div><div class="chat-typing"><i></i><i></i><i></i></div></div>'+
+ '<div class="chat-bar"><div class="chat-field"><span class="chat-ftxt">Escribe un mensaje</span></div><div class="chat-send"><svg viewBox="0 0 90 90" width="90" height="90"><path d="M26 28 L66 45 L26 62 L32 45 Z" style="fill:var(--ground)"/></svg></div></div>'+
+ '</div></div>';
+stage.appendChild(chat);
+var q=function(s){return chat.querySelector(s)};
+var win=q('.chat-win'),list=q('.chat-list'),status=q('.chat-status'),ftxt=q('.chat-ftxt'),send=q('.chat-send'),typing=q('.chat-typing');
+var dots=Array.prototype.slice.call(typing.children);
+var rowEls=msgs.map(function(m,i){return q('.chat-m'+i)});
+var target=[];
+function measure(){
+  var bot=rowEls.map(function(r,i){return (r.offsetTop+r.offsetHeight)||(210+(i+1)*190)});
+  target=bot.map(function(b){return Math.max(0,b+24-(684-120))});
+}
+function renderChat(t){
+  win.style.transform='translateY('+(Math.sin(t*0.9)*4).toFixed(2)+'px) scale('+lerp(1,1.018,seg(t,0,25)).toFixed(4)+')';
+  var k=-1,act=-1;
+  for(var i=0;i<msgs.length;i++){
+    if(A[i]<=t)k=i;
+    if(S[i]<=t&&t<A[i])act=i;
+    var p=eob(seg(t,A[i],A[i]+0.4),1.5);
+    var r=rowEls[i];
+    r.style.opacity=clamp01(seg(t,A[i],A[i]+0.2)).toFixed(3);
+    r.style.transform='translateY('+((1-p)*28).toFixed(2)+'px) scale('+lerp(0.9,1,p).toFixed(3)+')';
+  }
+  var prev=k>0?target[k-1]:0;
+  var sy=k<0?0:lerp(prev,target[k],eio(seg(t,A[k],A[k]+0.45)));
+  list.style.transform='translateY('+(-sy).toFixed(2)+'px)';
+  var incoming=act>=0&&msgs[act].w==='n';
+  var typed=act>=0&&msgs[act].w==='s';
+  status.textContent=incoming?'escribiendo…':'en línea';
+  typing.style.opacity=incoming?eo(seg(t,S[act],S[act]+0.2)).toFixed(3):'0';
+  dots.forEach(function(d,j){d.style.opacity=(0.35+0.65*(0.5+0.5*Math.sin(t*6-j*0.9))).toFixed(3)});
+  if(typed){
+    var txt=msgs[act].t,n=Math.floor(txt.length*clamp01(seg(t,S[act],A[act])));
+    var shown=txt.slice(0,n);
+    if(shown.length>26)shown='…'+shown.slice(-25);
+    ftxt.textContent=shown+(Math.floor(t/0.53)%2?'|':'');
+    ftxt.style.color='var(--second)';
+  }else{
+    ftxt.textContent='Escribe un mensaje';
+    ftxt.style.color='var(--soft)';
+  }
+  var pulse=0;
+  for(var j=0;j<msgs.length;j++)if(msgs[j].w==='s')pulse=Math.max(pulse,1-Math.min(1,Math.abs(t-A[j])/0.25));
+  send.style.transform='scale('+(1+0.14*pulse).toFixed(3)+')';
+}
+
+/* ---- Escena 2: cierre ---- */
+var close=document.createElement('div');close.className='scene';
+close.innerHTML='<div class="ground"><div class="chat-bg"></div><div class="chat-dots"></div>'+
+ '<svg class="close-ico" viewBox="0 0 240 170"><g class="close-b1"><rect x="0" y="10" width="150" height="96" rx="30" style="fill:var(--in)"/><circle cx="44" cy="58" r="9" style="fill:var(--soft)"/><circle cx="75" cy="58" r="9" style="fill:var(--soft)"/><circle cx="106" cy="58" r="9" style="fill:var(--soft)"/></g>'+
+ '<g class="close-b2"><rect x="90" y="64" width="150" height="96" rx="30" style="fill:var(--out)"/><path d="M130 112 L156 138 L206 90" style="fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;stroke-linejoin:round"/></g></svg>'+
+ '<div class="words close-words" style="left:90px;top:640px;width:900px"><h2 class="line close-line">Reconstrucción gráfica del chat</h2><p class="sub close-sub">Basado en la conversación entre los negociadores y secuestradores en el caso Éxito Cartagena</p></div></div>';
+close.style.display='none';stage.appendChild(close);
+var cq=function(s){return close.querySelector(s)};
+var cLine=cq('.close-line'),cSub=cq('.close-sub'),b1=cq('.close-b1'),b2=cq('.close-b2');
+b1.style.transformOrigin='0px 60px';b2.style.transformOrigin='240px 110px';
+function renderClose(t){
+  var p1=eob(seg(t,-0.3,0.3),1.5),p2=eob(seg(t,-0.1,0.5),1.5);
+  b1.style.transform='scale('+lerp(0.7,1,p1).toFixed(3)+')';
+  b2.style.transform='scale('+lerp(0.7,1,p2).toFixed(3)+')';
+  var pl=eo(seg(t,-0.3,0.5));
+  cLine.style.opacity=pl.toFixed(3);
+  cLine.style.transform='translateX('+((1-pl)*80).toFixed(1)+'px)';
+  cSub.style.opacity=eo(seg(t,0.5,1.1)).toFixed(3);
+}
+
+/* ---- Línea de tiempo ---- */
+var D1=25,D2=5,TOTAL=D1+D2;
+function render(T){
+  if(T<D1){chat.style.display='';close.style.display='none';renderChat(T)}
+  else{chat.style.display='none';close.style.display='';renderClose(T-D1)}
+}
+var playing=true,T=0,last=null;
+function tick(now){
+  if(last===null)last=now;
+  var dt=(now-last)/1000;last=now;
+  if(playing){T+=dt;if(T>=TOTAL)T=0}
+  render(T);
+  requestAnimationFrame(tick);
+}
+var bPlay=document.getElementById('bPlay'),bRestart=document.getElementById('bRestart');
+bPlay.onclick=function(){playing=!playing;bPlay.textContent=playing?'Pausa':'Reproducir'};
+bRestart.onclick=function(){T=0;playing=true;bPlay.textContent='Pausa'};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
+  measure();requestAnimationFrame(tick);
+});
+setTimeout(function(){measure()},1200);
+})();
+</script>
+</body>
+</html>
